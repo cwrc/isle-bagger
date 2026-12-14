@@ -2,14 +2,6 @@
 #FROM --platform=$BUILDPLATFORM isle_buildkit as base 
 FROM isle_buildkit
 
-# Install packages and tools that allow for basic downloads.
-RUN --mount=type=cache,id=bagger-apk-${TARGETARCH},sharing=locked,target=/var/cache/apk \
-    apk add --no-cache \
-        php83-intl \
-        php83-zip \
-    && \
-    echo '' > /root/.ash_history
-
 #
 # ARG BAGGER_COMMIT="2b92b103c3f81690c934d5d0054f5403f7fc9d50"
 # ARG BAGGER_FILE=${BAGGER_}.tar.gz
